@@ -163,6 +163,16 @@ body.offline #trBtn{opacity:.5}
 .vtip{margin-top:12px}
 .vtip summary{cursor:pointer;color:var(--accent);font-size:.875rem;font-weight:600}
 .vtip .sub{margin-top:6px;line-height:1.7}
+.dupbar{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--bs-warning-bg-subtle);color:var(--bs-warning-text-emphasis);border:1px solid var(--bs-warning-border-subtle);border-radius:.75rem;padding:8px 10px 8px 12px;margin-bottom:.9rem;font-size:.875rem}
+.dupbar .btn{flex:none}
+.dgroup{border:1px solid var(--line);border-radius:.9rem;padding:10px 12px;margin-bottom:10px}
+.drow{display:flex;gap:10px;align-items:flex-start;padding:8px;border-radius:.6rem;margin:0;color:var(--ink);font-weight:400;font-size:.95rem;cursor:pointer;opacity:.6}
+.drow.keep{background:var(--bs-success-bg-subtle);opacity:1}
+.drow input{margin-top:4px}
+.dtag{font-size:.7rem;font-weight:700;padding:2px 8px;border-radius:2rem;background:var(--bs-secondary-bg);color:var(--muted);white-space:nowrap}
+.drow.keep .dtag{background:var(--bs-success);color:#fff}
+.dtag.warn{background:var(--bs-warning-bg-subtle);color:var(--bs-warning-text-emphasis)}
+.prow.skipped{opacity:.5}
 .hidden{display:none!important}
 @media (max-width:480px){.qmain{font-size:1.75rem}.big{font-size:2.5rem}.stat b{font-size:1.2rem}.stat span{font-size:.68rem}}
 </style>
@@ -291,6 +301,13 @@ const I18N = {
     v_tip:"iPhone 的網頁只能用系統內建的基本語音，<b>在 iPhone 設定裡另外下載的高品質語音（例如 Ava、Zoe）網頁用不到</b>，這是 Apple 的限制。<br>比較自然的選擇：① GitHub 版的單字會播<b>真人錄音</b>；② 用電腦的 Chrome 或 Edge 打開 Claude 版，可以用 <b>Claude 自然語音</b>；③ Windows 用 Edge 打開，有「Natural」語音；Android 的 Chrome 有 Google 語音可選。", p_test:"試聽", p_fill:"幫全部筆記查音標（AI）", p_fill_none:"所有筆記都有音標了",
     p_fill_prog:(a,b)=>`查詢中… ${a}/${b}`, p_fill_done:n=>`完成，已補上 ${n} 則音標`,
     f_ipa:"音標（選填，留空會在點單字時自動查）", f_ipa_ph:"例：/rɪˈzɪliənt/",
+    dup_banner:(g,n)=>`發現 ${g} 組重複的筆記（共 ${n} 則）`, dup_review:"檢視並合併", dup_title:n=>`${n} 組重複的筆記`,
+    dup_help:"每組會保留一則，其餘刪除。預設保留答題紀錄最好、內容最完整的那則；點選可以改成保留別則。",
+    dup_keep:"保留", dup_del:"刪除", dup_has_ex:"有例句", dup_merge:"把意思、筆記、答題次數合併到保留的那則",
+    dup_go:n=>`合併並刪除 ${n} 則`, dup_done:n=>`已合併，刪除 ${n} 則重複筆記`, dup_none:"沒有重複的筆記 👍",
+    dup_found:n=>`發現 ${n} 組重複的筆記`, dup_bulk:n=>`${n} 則已經在筆記庫或重複貼上，預設不加入`,
+    dup_in_lib:"已在筆記庫", dup_in_paste:"與上面重複", dup_add_anyway:"仍要加入", dup_adding:"✓ 會加入",
+    dup_all_skipped:"全部都是重複的，沒有新筆記可加入", dup_skipped_n:n=>`，略過 ${n} 則重複`,
     select:"選取", sel_all:n=>`全選 (${n})`, sel_none:"取消全選", sel_n:n=>`已選 ${n} 則`, del_sel:n=>`刪除 ${n} 則`,
     deleted_n:n=>`已刪除 ${n} 則`, undo:"復原", restored:n=>`已復原 ${n} 則`,
     cd_title:n=>`確定刪除 ${n} 則筆記？`, cd_body:"刪除後幾秒內還能按「復原」，之後就找不回來了。不確定的話，先複製一份備份。", cd_yes:n=>`刪除 ${n} 則`,
@@ -393,6 +410,13 @@ const I18N = {
     p_test:"Test", p_fill:"Look up phonetics for all notes (AI)", p_fill_none:"Every note already has phonetics",
     p_fill_prog:(a,b)=>`Looking up… ${a}/${b}`, p_fill_done:n=>`Done — added phonetics to ${n} notes`,
     f_ipa:"Phonetics (optional — looked up automatically when you tap the word)", f_ipa_ph:"e.g. /rɪˈzɪliənt/",
+    dup_banner:(g,n)=>`${g} sets of duplicate notes (${n} notes)`, dup_review:"Review & merge", dup_title:n=>`${n} sets of duplicates`,
+    dup_help:"One note in each set is kept and the rest are deleted. By default it keeps the one with the best quiz record and the most content; tap another to keep that instead.",
+    dup_keep:"Keep", dup_del:"Delete", dup_has_ex:"has example", dup_merge:"Merge meanings, notes and quiz counts into the kept note",
+    dup_go:n=>`Merge & delete ${n}`, dup_done:n=>`Merged — deleted ${n} duplicates`, dup_none:"No duplicate notes 👍",
+    dup_found:n=>`Found ${n} sets of duplicate notes`, dup_bulk:n=>`${n} already in your library or pasted twice — skipped by default`,
+    dup_in_lib:"Already in library", dup_in_paste:"Duplicate of one above", dup_add_anyway:"Add anyway", dup_adding:"✓ Will add",
+    dup_all_skipped:"They're all duplicates — nothing new to add", dup_skipped_n:n=>`, skipped ${n} duplicates`,
     select:"Select", sel_all:n=>`Select all (${n})`, sel_none:"Clear selection", sel_n:n=>`${n} selected`, del_sel:n=>`Delete ${n}`,
     deleted_n:n=>`Deleted ${n}`, undo:"Undo", restored:n=>`Restored ${n}`,
     cd_title:n=>`Delete ${n} notes?`, cd_body:"You can still tap Undo for a few seconds — after that they're gone for good. If unsure, copy a backup first.", cd_yes:n=>`Delete ${n}`,
@@ -679,6 +703,7 @@ function renderToday(v){
       <div class="sub">${due.length ? t("due_some") : today.n ? t("due_done") : t("due_none")}</div></div>
     <div style="display:grid;gap:8px"><button class="btn btn-primary" id="go" ${due.length?"":"disabled"}>${t("start")}</button><button class="btn btn-outline-primary btn-sm" id="free">${t("free")}</button></div>
   </div>
+  ${(() => { const g = dupGroups(); return g.length ? `<div class="dupbar"><span>⚠️ ${t("dup_banner", g.length, g.reduce((n,x) => n + x.length, 0))}</span><button class="btn btn-sm btn-warning" id="dupOpenT">${t("dup_review")}</button></div>` : ""; })()}
   <div class="card"><div class="grid4">
     <div class="stat"><b>${streak()}</b><span>${t("st_streak")}</span></div>
     <div class="stat"><b>${today.n}</b><span>${t("st_today")}</span></div>
@@ -693,6 +718,7 @@ function renderToday(v){
   <div class="card"><h2>${t("next7")}</h2>
     <div class="week">${upcoming.map(u=>`<div><em>${u.n||""}</em><i style="height:${u.n/maxU*60}px"></i>${wk[u.d.getDay()]}</div>`).join("")}</div></div>`;
   $("#go").onclick = () => startReview(due, true);
+  const dot = $("#dupOpenT"); if (dot) dot.onclick = openDupSheet;
   $("#free").onclick = openFreePractice;
 }
 function openFreePractice(){
@@ -1387,12 +1413,18 @@ function renderBulk(){
     };
     return;
   }
-  const missing = B.rows.filter(r => !r.front.trim() || !r.back.trim()).length;
+  const have = new Set([...S.cards.values()].map(dupKey)), seenK = new Set();
+  B.rows.forEach(r => { const k = dupKey(r); r.dup = !k ? "" : have.has(k) ? "lib" : seenK.has(k) ? "paste" : ""; if (k) seenK.add(k); if (r.dup && r.skip === undefined) r.skip = true; if (!r.dup) r.skip = false; });
+  const live = () => B.rows.filter(r => !r.skip);
+  const missing = live().filter(r => !r.front.trim() || !r.back.trim()).length;
+  const nDup = B.rows.filter(r => r.dup && r.skip).length;
   box.innerHTML = `<div class="hrow" style="justify-content:space-between;margin-bottom:6px">
       <b>${t("preview_title", B.rows.length)}</b><button class="btn btn-outline-primary btn-sm" type="button" id="reEdit">${t("back_edit")}</button></div>
     <p class="sub" style="margin:0 0 8px">${t("preview_help")}</p>
+    ${nDup ? `<div class="dupbar" style="margin-bottom:8px"><span>⚠️ ${t("dup_bulk", nDup)}</span></div>` : ""}
     <div id="prows">${B.rows.map((r,i)=>`
-      <div class="prow" data-i="${i}">
+      <div class="prow ${r.dup && r.skip ? "skipped" : ""}" data-i="${i}">
+        ${r.dup ? `<div class="hrow" style="justify-content:space-between;gap:6px"><span class="dtag warn">${t(r.dup === "lib" ? "dup_in_lib" : "dup_in_paste")}</span><button type="button" class="chip sm ${r.skip ? "" : "on"}" data-skip>${r.skip ? t("dup_add_anyway") : t("dup_adding")}</button></div>` : ""}
         <div class="hrow" style="gap:6px;flex-wrap:nowrap">
           <input type="text" class="en pf" data-k="front" value="${esc(r.front)}" placeholder="English">
           <button type="button" class="btn btn-outline-secondary btn-sm px" title="${t("del")}">✕</button>
@@ -1406,24 +1438,28 @@ function renderBulk(){
       </div>`).join("")}</div>
     <div class="hrow" style="margin-top:12px;justify-content:space-between">
       <span class="sub" id="missCnt">${missing ? t("missing_n", missing) : ""}</span>
-      <button class="btn btn-primary" type="button" id="addAll">${t("add_all", B.rows.length)}</button></div>`;
+      <button class="btn btn-primary" type="button" id="addAll">${t("add_all", live().length)}</button></div>`;
   $("#reEdit").onclick = () => { B.rows = null; renderBulk(); };
   box.querySelectorAll(".prow").forEach(row => {
     const r = B.rows[+row.dataset.i];
     row.querySelectorAll(".pf").forEach(inp => inp.oninput = () => {
       r[inp.dataset.k] = inp.value;
       if (inp.dataset.k === "back") { r.filled = false; inp.classList.toggle("miss", !inp.value.trim()); const bd = row.querySelector(".aibadge"); if (bd) bd.remove(); }
-      const m = B.rows.filter(x => !x.front.trim() || !x.back.trim()).length; $("#missCnt").textContent = m ? t("missing_n", m) : "";
+      const m = B.rows.filter(x => !x.skip && (!x.front.trim() || !x.back.trim())).length; $("#missCnt").textContent = m ? t("missing_n", m) : "";
     });
     row.querySelectorAll("[data-tag]").forEach(b => b.onclick = () => { r.tag = b.dataset.tag; row.querySelectorAll("[data-tag]").forEach(x => x.classList.toggle("on", x===b)); });
+    const sk = row.querySelector("[data-skip]"); if (sk) sk.onclick = () => { r.skip = !r.skip; renderBulk(); };
     row.querySelector(".px").onclick = () => { B.rows.splice(+row.dataset.i, 1); if (!B.rows.length) B.rows = null; renderBulk(); };
   });
   $("#addAll").onclick = () => {
-    const bad = B.rows.filter(r => !r.front.trim() || !r.back.trim()).length;
-    if (bad) { toast(t("missing_n", bad)); box.querySelector(".miss")?.focus(); return; }
+    const rows = live();
+    const bad = rows.filter(r => !r.front.trim() || !r.back.trim()).length;
+    if (bad) { toast(t("missing_n", bad)); box.querySelector(".prow:not(.skipped) .miss")?.focus(); return; }
+    if (!rows.length) { toast(t("dup_all_skipped")); return; }
     const now = Date.now();
-    B.rows.forEach((r,i) => saveCard({ id: uid()+i, front:r.front.trim(), back:r.back.trim(), example:r.example.trim(), note:r.note.trim(), tag:r.tag, created: now+i, due: now, interval:0, right:0, wrong:0, streak:0 }));
-    toast(t("added_n", B.rows.length));
+    rows.forEach((r,i) => saveCard({ id: uid()+i, front:r.front.trim(), back:r.back.trim(), example:r.example.trim(), note:r.note.trim(), tag:r.tag, created: now+i, due: now, interval:0, right:0, wrong:0, streak:0 }));
+    toast(t("added_n", rows.length) + (B.rows.length > rows.length ? t("dup_skipped_n", B.rows.length - rows.length) : ""));
+    dupNudge();
     S.bulk = { text: "", rows: null }; renderBulk(); renderRecent();
   };
 }
@@ -1496,6 +1532,7 @@ function renderLibrary(v){
     <div class="chips" id="ltag"><button class="chip ${F.tag==="*"?"on":""}" data-t="*">${t("all")}</button>${TAGS.map(tg=>`<button class="chip ${F.tag===tg?"on":""}" data-t="${tg}">${tagName(tg)}</button>`).join("")}</div>
     <div class="chips" style="margin-top:8px" id="llvl"><button class="chip ${F.lvl===-1?"on":""}" data-l="-1">${t("all_lv")}</button>${[0,1,2,3].map(i=>`<button class="chip ${F.lvl===i?"on":""}" data-l="${i}">${lvName(i)}</button>`).join("")}</div>
   </div>
+  ${(() => { const g = dupGroups(); return g.length ? `<div class="dupbar"><span>⚠️ ${t("dup_banner", g.length, g.reduce((n,x) => n + x.length, 0))}</span><button class="btn btn-sm btn-warning" id="dupOpen">${t("dup_review")}</button></div>` : ""; })()}
   <div id="selbar"></div>
   <div class="card"><div class="hrow" style="justify-content:space-between;margin-bottom:4px"><span class="sub" id="cnt"></span><button class="btn btn-outline-primary btn-sm" id="selToggle">${SEL.on ? t("cancel") : t("select")}</button></div>
   <div class="list" id="list"></div></div>`;
@@ -1529,6 +1566,7 @@ function renderLibrary(v){
     else bindItems($("#list"));
     drawBar();
   };
+  const dob = $("#dupOpen"); if (dob) dob.onclick = openDupSheet;
   $("#selToggle").onclick = () => { SEL.on = !SEL.on; SEL.ids.clear(); renderLibrary(v); };
   const qi = $("#q"), qc = $("#qClear");
   let qt; qi.oninput = () => { F.q = qi.value; qc.classList.toggle("hidden", !F.q); clearTimeout(qt); qt = setTimeout(draw, 120); };
@@ -1539,6 +1577,60 @@ function renderLibrary(v){
   document.querySelectorAll("#llvl .chip").forEach(b => b.onclick = () => { F.lvl = +b.dataset.l; document.querySelectorAll("#llvl .chip").forEach(x=>x.classList.toggle("on",x===b)); draw(); });
   draw();
 }
+/* ---------- duplicates ---------- */
+const dupKey = c => norm(c.front).replace(/^to /, "").replace(/[-‐]/g, " ").replace(/\s+/g, " ").trim();
+function dupGroups(){
+  const m = new Map();
+  for (const c of S.cards.values()){ const k = dupKey(c); if (!k) continue; (m.get(k) || m.set(k, []).get(k)).push(c); }
+  return [...m.values()].filter(g => g.length > 1).map(g => g.sort((a,b) => keepScore(b) - keepScore(a) || (a.created||0) - (b.created||0)));
+}
+function keepScore(c){ return nRight(c) - nWrong(c)*.5 + stk(c)*2 + (c.example ? 1 : 0) + (c.note ? 1 : 0) + (c.pron ? .5 : 0); }
+function mergeInto(keep, others){
+  const uniq = (arr, sep) => { const seen = new Set(), out = []; arr.forEach(x => String(x||"").split(sep).map(y => y.trim()).filter(Boolean).forEach(y => { const k = norm(y); if (!seen.has(k)) { seen.add(k); out.push(y); } })); return out; };
+  const all = [keep, ...others];
+  return { ...keep,
+    back: uniq(all.map(c => c.back), /[；;]/).join("；"),
+    example: keep.example || (others.find(c => c.example) || {}).example || "",
+    note: uniq(all.map(c => c.note), /\n/).join("\n"),
+    ipa: keep.ipa || (others.find(c => c.ipa) || {}).ipa || "",
+    right: all.reduce((n,c) => n + nRight(c), 0), wrong: all.reduce((n,c) => n + nWrong(c), 0),
+    streak: stk(keep), due: Math.min(...all.map(c => c.due || Date.now())), created: Math.min(...all.map(c => c.created || Date.now())) };
+}
+function openDupSheet(){
+  $("#toast").classList.remove("show","act"); clearTimeout(toastT);
+  const groups = dupGroups();
+  if (!groups.length) { toast(t("dup_none")); return; }
+  const keepSel = new Map(groups.map(g => [dupKey(g[0]), g[0].id]));
+  const m = document.createElement("div"); m.className = "sheet";
+  const draw = () => {
+    const extra = groups.reduce((n,g) => n + g.length - 1, 0);
+    m.innerHTML = `<div class="card"><div class="hrow" style="justify-content:space-between;flex-wrap:nowrap"><h2 style="margin:0">${t("dup_title", groups.length)}</h2><button class="btn btn-outline-secondary btn-sm" id="dClose">✕</button></div>
+      <p class="sub" style="margin:6px 0 10px">${t("dup_help")}</p>
+      ${groups.map(g => { const k = dupKey(g[0]); return `<div class="dgroup"><div class="en" style="font-weight:700;font-size:1.1rem;margin-bottom:4px">${esc(g[0].front)}</div>
+        ${g.map(c => `<label class="drow ${keepSel.get(k) === c.id ? "keep" : ""}"><input type="radio" name="k_${esc(k)}" value="${esc(c.id)}" ${keepSel.get(k) === c.id ? "checked" : ""}>
+          <div style="flex:1;min-width:0"><div>${esc(c.back)}</div><div class="sub" style="font-size:.78rem">${esc(tagName(c.tag))} · ${lvName(level(c))} · ${t("counts", nRight(c), nWrong(c), stk(c))}${c.example ? " · " + t("dup_has_ex") : ""}</div></div>
+          <span class="dtag">${keepSel.get(k) === c.id ? t("dup_keep") : t("dup_del")}</span></label>`).join("")}</div>`; }).join("")}
+      <label style="display:flex;gap:8px;align-items:center;color:var(--ink);font-size:.9rem;margin-top:10px"><input type="checkbox" id="dMerge" checked> ${t("dup_merge")}</label>
+      <div class="hrow" style="justify-content:flex-end;margin-top:14px"><button class="btn btn-outline-primary" id="dCancel">${t("cancel")}</button><button class="btn btn-danger" id="dGo">🧹 ${t("dup_go", extra)}</button></div></div>`;
+    m.querySelector("#dClose").onclick = m.querySelector("#dCancel").onclick = () => m.remove();
+    m.querySelectorAll("input[type=radio]").forEach(r => r.onchange = () => { const g = groups.find(g => g.some(c => c.id === r.value)); keepSel.set(dupKey(g[0]), r.value); draw(); });
+    m.querySelector("#dGo").onclick = () => {
+      const merge = m.querySelector("#dMerge").checked, before = [], gone = [];
+      groups.forEach(g => {
+        const keep = g.find(c => c.id === keepSel.get(dupKey(g[0]))) || g[0], others = g.filter(c => c !== keep);
+        before.push(...g.map(c => ({ ...c })));
+        if (merge) saveCard(mergeInto(keep, others));
+        others.forEach(c => gone.push(c.id));
+      });
+      if (S.store === "db") gone.forEach(id => { S.cards.delete(id); queueWrite(id, () => col.doc(id).delete()); }); else { gone.forEach(id => S.cards.delete(id)); lsSave(); }
+      m.remove(); render();
+      toast(t("dup_done", gone.length), { label: t("undo"), fn: () => { before.forEach(c => saveCard(c)); toast(t("restored", gone.length)); render(); } }, 8000);
+    };
+  };
+  m.onclick = e => { if (e.target === m) m.remove(); };
+  draw(); document.body.appendChild(m);
+}
+function dupNudge(){ const g = dupGroups(); if (g.length) setTimeout(() => toast(t("dup_found", g.length), { label: t("dup_review"), fn: openDupSheet }, 7000), 2600); }
 function copyBackup(){
   const data = JSON.stringify({ app:"en-review", v:1, cards:[...S.cards.values()] });
   return navigator.clipboard.writeText(data).then(() => { toast(t("copied", S.cards.size)); return true; }, () => { toast(t("copy_fail")); return false; });
@@ -1635,7 +1727,7 @@ function renderSettings(v){
   $("#imp").onclick = () => { $("#impTxt").classList.remove("hidden"); $("#impRow").classList.remove("hidden"); $("#impTxt").value = ""; $("#impTxt").focus(); };
   $("#impGo").onclick = () => {
     try{ const d = JSON.parse($("#impTxt").value); const cards = (d.cards||[]).filter(c => c && c.id && c.front && c.back);
-      cards.forEach(c => { if (!S.cards.has(c.id)) saveCard(c); }); toast(t("imported", cards.length)); renderSettings(v);
+      cards.forEach(c => { if (!S.cards.has(c.id)) saveCard(c); }); toast(t("imported", cards.length)); renderSettings(v); dupNudge();
     }catch(e){ toast(t("bad_fmt")); }
   };
 }
