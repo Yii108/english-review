@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f6f1e7">
+<meta name="theme-color" content="#f6efe4">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="英文複習本">
 <link rel="manifest" href="manifest.json">
@@ -26,11 +26,40 @@
 
 </style>
 <style>
-:root{
+/* ---------- warm themes ---------- */
+body{ /* 奶茶咖啡館 (default) */
+  --p:#b8693f; --p-rgb:184,105,63; --p-dark:#9a5330; --p-soft:#f7e7da; --p-border:#ecc8ad;
+  --bg0:#f6efe4; --paper0:#fffaf2; --ink0:#3b2e25; --muted0:#8a7869; --line0:#ebdfcf; --bad:#c8553d; --good:#6f9a6a; --honey:#d9a441;
+  --lv0:#86a3b4; --lv1:#d0694e; --lv2:#d9a441; --lv3:#6f9a6a; --tint:#fdf3e4;
+}
+body.th-forest{ --p:#5f7f57; --p-rgb:95,127,87; --p-dark:#4a6644; --p-soft:#e7efe1; --p-border:#c7d8bd;
+  --bg0:#f2efe4; --paper0:#fffdf6; --ink0:#2f3529; --muted0:#7d8475; --line0:#e3dfcf; --bad:#c0573f; --good:#5f8f58; --honey:#d6a548;
+  --lv0:#8aa1b1; --lv1:#cf6b4f; --lv2:#d6a548; --lv3:#5f8f58; --tint:#f4f1e2; }
+body.th-sunset{ --p:#d0705a; --p-rgb:208,112,90; --p-dark:#b35a45; --p-soft:#fbe8e0; --p-border:#f2c5b6;
+  --bg0:#fbf1ea; --paper0:#fffaf6; --ink0:#45302a; --muted0:#927a70; --line0:#f0dfd4; --bad:#c34e3c; --good:#78a078; --honey:#e0a94e;
+  --lv0:#8ea7c2; --lv1:#c7564a; --lv2:#e0a94e; --lv3:#78a078; --tint:#fdf0e6; }
+body{
+  --bs-primary:var(--p); --bs-primary-rgb:var(--p-rgb); --bs-primary-bg-subtle:var(--p-soft); --bs-primary-border-subtle:var(--p-border); --bs-primary-text-emphasis:var(--p-dark);
+  --bs-body-bg:var(--paper0); --bs-body-color:var(--ink0); --bs-tertiary-bg:var(--bg0); --bs-border-color:var(--line0); --bs-secondary-color:var(--muted0); --bs-secondary-bg:var(--line0);
+  --bs-link-color:var(--p); --bs-link-hover-color:var(--p-dark); --bs-link-color-rgb:var(--p-rgb);
+  --bs-danger:var(--bad); --bs-success:var(--good); --bs-warning:var(--honey); --bs-info:var(--lv0);
+  --bs-success-bg-subtle:#e8f0e2; --bs-success-text-emphasis:#3f6a3a; --bs-danger-bg-subtle:#f9e3dc; --bs-danger-text-emphasis:#9b3a28;
+  --bs-warning-bg-subtle:#fbefd6; --bs-warning-border-subtle:#f0d9a8; --bs-warning-text-emphasis:#8a5d12;
+  background:var(--bs-tertiary-bg) radial-gradient(ellipse at 15% -10%, var(--tint) 0%, transparent 55%) fixed; color:var(--ink0);
+}
+.btn-primary{--bs-btn-bg:var(--p);--bs-btn-border-color:var(--p);--bs-btn-hover-bg:var(--p-dark);--bs-btn-hover-border-color:var(--p-dark);--bs-btn-active-bg:var(--p-dark);--bs-btn-active-border-color:var(--p-dark);--bs-btn-disabled-bg:var(--p);--bs-btn-disabled-border-color:var(--p);--bs-btn-color:#fff;--bs-btn-hover-color:#fff;--bs-btn-active-color:#fff;--bs-btn-focus-shadow-rgb:var(--p-rgb);box-shadow:0 .25rem .8rem rgba(var(--p-rgb),.25)}
+.btn-outline-primary{--bs-btn-color:var(--p);--bs-btn-border-color:var(--p-border);--bs-btn-bg:var(--paper0);--bs-btn-hover-bg:var(--p);--bs-btn-hover-border-color:var(--p);--bs-btn-hover-color:#fff;--bs-btn-active-bg:var(--p);--bs-btn-active-border-color:var(--p);--bs-btn-active-color:#fff;--bs-btn-disabled-color:var(--p);--bs-btn-disabled-border-color:var(--p-border);--bs-btn-focus-shadow-rgb:var(--p-rgb)}
+.btn-danger{--bs-btn-bg:var(--bad);--bs-btn-border-color:var(--bad);--bs-btn-hover-bg:var(--bad);--bs-btn-hover-border-color:var(--bad);--bs-btn-active-bg:var(--bad)}
+.btn-outline-danger{--bs-btn-color:var(--bad);--bs-btn-border-color:var(--bad);--bs-btn-hover-bg:var(--bad);--bs-btn-hover-border-color:var(--bad);--bs-btn-active-bg:var(--bad)}
+.btn-outline-success{--bs-btn-color:var(--good);--bs-btn-border-color:var(--good);--bs-btn-hover-bg:var(--good);--bs-btn-hover-border-color:var(--good);--bs-btn-active-bg:var(--good)}
+.btn-warning{--bs-btn-bg:var(--honey);--bs-btn-border-color:var(--honey);--bs-btn-color:#fff;--bs-btn-hover-bg:var(--honey);--bs-btn-hover-color:#fff}
+.btn-outline-secondary{--bs-btn-color:var(--muted0);--bs-btn-border-color:var(--line0);--bs-btn-hover-bg:var(--line0);--bs-btn-hover-color:var(--ink0);--bs-btn-hover-border-color:var(--line0)}
+.badge.text-bg-primary{background:var(--p)!important}
+body{
   --bg:var(--bs-tertiary-bg); --paper:var(--bs-body-bg); --ink:var(--bs-body-color); --muted:var(--bs-secondary-color); --line:var(--bs-border-color);
   --accent:var(--bs-primary); --accent-soft:var(--bs-primary-bg-subtle); --warn:var(--bs-danger); --warn-soft:var(--bs-danger-bg-subtle);
   --amber:var(--bs-warning-text-emphasis); --amber-soft:var(--bs-warning-bg-subtle); --blue:var(--bs-info-text-emphasis); --blue-soft:var(--bs-info-bg-subtle);
-  --r:.9rem; --shadow:0 .125rem .5rem rgba(33,37,41,.06);
+  --r:1.15rem; --shadow:0 .3rem 1.1rem rgba(110,72,40,.07), 0 .05rem .15rem rgba(110,72,40,.05);
 }
 :root{--bs-body-font-family:"Lora","Noto Sans TC",-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC",sans-serif}
 body{background:var(--bg);line-height:1.6;font-family:var(--bs-body-font-family)}
@@ -61,7 +90,7 @@ nav.tabs a.on{color:var(--accent);font-weight:700}
 h2{font-size:1.05rem;font-weight:700;margin:0 0 .6rem}
 label{display:block;font-size:.8rem;color:var(--muted);margin:12px 0 4px;font-weight:600}
 input[type=text],textarea,select{display:block;width:100%;padding:.55rem .8rem;font-size:1rem;color:var(--ink);background:var(--paper);border:var(--bs-border-width) solid var(--line);border-radius:var(--bs-border-radius);outline:0;transition:border-color .15s,box-shadow .15s;appearance:auto}
-input[type=text]:focus,textarea:focus,select:focus{border-color:#a2c1f6;box-shadow:0 0 0 .25rem rgba(69,130,236,.25)}
+input[type=text]:focus,textarea:focus,select:focus{border-color:var(--p-border);box-shadow:0 0 0 .25rem rgba(var(--p-rgb),.18)}
 input:disabled{background:var(--bg)}
 textarea{min-height:70px;resize:vertical}
 .chips{display:flex;gap:6px;flex-wrap:wrap}
@@ -79,7 +108,7 @@ textarea{min-height:70px;resize:vertical}
 .item .w{font-size:1.1rem;font-weight:700}
 .item .m{color:var(--muted);font-size:.875rem}
 .lvl{font-size:.72rem;font-weight:700;padding:3px 9px;border-radius:2rem;white-space:nowrap;align-self:start;color:#fff}
-.l0{background:var(--bs-info)} .l1{background:var(--bs-danger)} .l2{background:var(--bs-warning)} .l3{background:var(--bs-success)}
+.l0{background:var(--lv0)} .l1{background:var(--lv1)} .l2{background:var(--lv2)} .l3{background:var(--lv3)}
 .tagtxt{font-size:.72rem;color:var(--muted);margin-left:6px;font-weight:400;font-family:var(--bs-body-font-family)}
 .empty{text-align:center;color:var(--muted);padding:30px 10px}
 .notice{background:var(--bs-warning-bg-subtle);color:var(--bs-warning-text-emphasis);border:1px solid var(--bs-warning-border-subtle);border-radius:.75rem;padding:10px 12px;font-size:.875rem;margin-bottom:14px}
@@ -116,10 +145,10 @@ textarea{min-height:70px;resize:vertical}
 .sheet{position:fixed;inset:0;background:rgba(33,37,41,.45);display:flex;align-items:flex-end;justify-content:center;z-index:10}
 .sheet .card{width:100%;max-width:720px;margin:0;border-radius:1.25rem 1.25rem 0 0;max-height:90vh;overflow:auto;padding:1.3rem 1.25rem calc(1.3rem + env(safe-area-inset-bottom))}
 .sheet.pron{z-index:12}
-.snack{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:#212529;color:#fff;padding:9px 18px;border-radius:2rem;font-size:.875rem;z-index:20;opacity:0;transition:opacity .2s;pointer-events:none;box-shadow:0 .5rem 1rem rgba(0,0,0,.15)}
+.snack{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:#3b2e25;color:#fff;padding:9px 18px;border-radius:2rem;font-size:.875rem;z-index:20;opacity:0;transition:opacity .2s;pointer-events:none;box-shadow:0 .5rem 1rem rgba(0,0,0,.15)}
 .snack.show{opacity:1}
 .snack.act{pointer-events:auto;display:flex;align-items:center;gap:12px}
-.snack-act{border:0;background:transparent;color:#9ec5fe;font-weight:700;cursor:pointer;padding:0;font-size:.875rem}
+.snack-act{border:0;background:transparent;color:#ffd3a3;font-weight:700;cursor:pointer;padding:0;font-size:.875rem}
 .item .ck{width:22px;height:22px;border:2px solid var(--line);border-radius:6px;display:inline-flex;align-items:center;justify-content:center;margin-right:10px;flex:none;font-size:.875rem;color:#fff}
 .item.sel .ck{background:var(--accent);border-color:var(--accent)}
 .item.sel{background:var(--accent-soft)}
@@ -143,7 +172,7 @@ input[type=range]{accent-color:var(--accent)}
 .diff{margin-top:8px;font-size:1.1rem}
 .dok{color:var(--bs-success)} .dno{color:var(--warn);text-decoration:underline wavy}
 .searchbar{position:sticky;top:58px;z-index:5;display:flex;align-items:center;gap:8px;background:var(--paper);border:1px solid var(--line);border-radius:2rem;padding:4px 6px 4px 14px;margin-bottom:.9rem;box-shadow:var(--shadow)}
-.searchbar:focus-within{border-color:#a2c1f6;box-shadow:0 0 0 .25rem rgba(69,130,236,.2)}
+.searchbar:focus-within{border-color:var(--p-border);box-shadow:0 0 0 .25rem rgba(var(--p-rgb),.15)}
 .searchbar .sicon{font-size:.95rem;opacity:.6}
 .searchbar input[type=text]{border:0;box-shadow:none;padding:.45rem 0;background:transparent}
 .searchbar input[type=text]:focus{box-shadow:none}
@@ -194,6 +223,34 @@ body.offline #trBtn{opacity:.5}
 .sq .opts{margin-top:10px}
 .sq-why{margin-top:8px;font-size:.875rem;color:var(--muted);background:var(--bg);border-radius:.6rem;padding:8px 10px}
 .sheet.st{z-index:11}
+.card{border-color:var(--line0);background:var(--paper0)}
+header.top{background:rgba(255,250,242,.85);backdrop-filter:saturate(1.2) blur(8px);-webkit-backdrop-filter:saturate(1.2) blur(8px)}
+body.th-forest header.top{background:rgba(255,253,246,.85)} body.th-sunset header.top{background:rgba(255,250,246,.85)}
+header.top .logo{display:inline-block;margin-right:6px;transform:translateY(-1px)}
+header.top h1{font-family:"Lora","Noto Sans TC",serif;letter-spacing:.02em}
+nav.tabs{background:rgba(255,250,242,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 -.2rem 1rem rgba(110,72,40,.05)}
+nav.tabs a.on b{border-radius:1rem;background:var(--p-soft)}
+nav.tabs a b{width:44px;height:28px;margin:0 auto;display:flex;align-items:center;justify-content:center}
+h2{font-family:"Lora","Noto Sans TC",serif}
+.stat{background:var(--tint);border:0;border-radius:1rem}
+.stat b{color:var(--p-dark)}
+.hero{background:linear-gradient(135deg,var(--paper0) 0%,var(--p-soft) 140%)}
+.greet{padding:4px 4px 14px}
+.greet .gr-hi{font-family:"Lora","Noto Sans TC",serif;font-size:1.45rem;font-weight:700;color:var(--ink0)}
+.greet .gr-sub{color:var(--muted0);font-size:.95rem;margin-top:2px}
+.chip.on{box-shadow:0 .15rem .5rem rgba(var(--p-rgb),.25)}
+.opt{border-radius:1rem}
+.story-page{padding:1.6rem 1.4rem;background:var(--paper0) repeating-linear-gradient(transparent 0 2.07rem, rgba(var(--p-rgb),.05) 2.07rem 2.1rem)}
+.story-text{color:var(--ink0)}
+.exp{background:var(--tint)}
+.sheet{background:rgba(59,46,37,.38)}
+.sheet .card{border-radius:1.6rem 1.6rem 0 0}
+.lvl{letter-spacing:.02em}
+.thsw{display:flex;gap:10px;flex-wrap:wrap}
+.thsw button{border:2px solid var(--line0);background:var(--paper0);border-radius:1rem;padding:8px 12px 8px 8px;display:flex;align-items:center;gap:8px;cursor:pointer;font-size:.9rem;color:var(--ink0)}
+.thsw button.on{border-color:var(--p);box-shadow:0 .2rem .6rem rgba(var(--p-rgb),.2)}
+.thsw i{display:inline-flex;width:30px;height:30px;border-radius:50%;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+.thsw i b{flex:1}
 .hidden{display:none!important}
 @media (max-width:480px){.qmain{font-size:1.75rem}.big{font-size:2.5rem}.stat b{font-size:1.2rem}.stat span{font-size:.68rem}}
 </style>
@@ -201,7 +258,7 @@ body.offline #trBtn{opacity:.5}
 <body>
 <div class="wrap">
   <header class="top">
-    <h1><span id="appA" style="color:inherit">英文</span><span id="appB">複習本</span></h1>
+    <h1><span class="logo">📖</span><span id="appA" style="color:inherit">英文</span><span id="appB">複習本</span></h1>
     <div class="hrow" style="gap:10px"><div class="sync" id="sync">載入中…</div><div class="sync offb hidden" id="offBadge">📴</div><button class="btn btn-outline-primary btn-sm" id="searchBtn" style="padding:4px 10px" title="搜尋">🔍</button><button class="btn btn-outline-primary btn-sm" id="langBtn" style="padding:4px 10px">EN</button></div>
   </header>
   <div id="notice" class="notice hidden"></div>
@@ -330,6 +387,9 @@ const I18N = {
     dup_found:n=>`發現 ${n} 組重複的筆記`, dup_bulk:n=>`${n} 則已經在筆記庫或重複貼上，預設不加入`,
     dup_in_lib:"已在筆記庫", dup_in_paste:"與上面重複", dup_add_anyway:"仍要加入", dup_adding:"✓ 會加入",
     dup_all_skipped:"全部都是重複的，沒有新筆記可加入", dup_skipped_n:n=>`，略過 ${n} 則重複`,
+    s_theme:"風格", th_latte:"奶茶咖啡館", th_forest:"森林木屋", th_sunset:"夕陽書房",
+    hi_morning:"早安 ☀️", hi_afternoon:"午安 🍵", hi_evening:"晚安，辛苦了 🌙", hi_night:"夜深了，別太晚睡 ✨",
+    quotes:["每天一點點，就會走很遠 🌱","泡杯熱茶，讀幾個單字吧 ☕","慢慢來，比較快 🐢","你昨天的努力，今天都還在 ✨","學習是一場溫柔的累積 📚","今天也為自己留一點時間吧 🕯️","會忘記很正常，再見面就記得了 💛"],
     nav_story:"故事", st_title:"AI 故事區", st_need_ai:"故事區需要 AI 寫文章。請在 Claude 網站或 App 裡打開這個網頁，並允許使用 AI。", st_need_ai_gh:"故事區需要 AI 寫文章，這個 GitHub 版沒有 AI。請改用 Claude 版的英文複習本。",
     st_your_level:"你的閱讀程度", st_relevel:"重新判斷", st_topic:"主題", st_use_mine:"在文章裡加入我正在學的單字",
     st_new:"產生新文章", st_new_help:n=>`約 ${n} 字、3 頁，AI 大約需要 30–90 秒`, st_past:"我的文章", st_score:(a,b)=>`測驗 ${a}/${b}`, st_page_of:(a,b)=>`第 ${a}/${b} 頁`, st_done:"已完成", st_reading:"閱讀中",
@@ -452,6 +512,9 @@ const I18N = {
     dup_found:n=>`Found ${n} sets of duplicate notes`, dup_bulk:n=>`${n} already in your library or pasted twice — skipped by default`,
     dup_in_lib:"Already in library", dup_in_paste:"Duplicate of one above", dup_add_anyway:"Add anyway", dup_adding:"✓ Will add",
     dup_all_skipped:"They're all duplicates — nothing new to add", dup_skipped_n:n=>`, skipped ${n} duplicates`,
+    s_theme:"Style", th_latte:"Café latte", th_forest:"Forest cabin", th_sunset:"Sunset study",
+    hi_morning:"Good morning ☀️", hi_afternoon:"Good afternoon 🍵", hi_evening:"Good evening — well done today 🌙", hi_night:"It's late — don't stay up too long ✨",
+    quotes:["A little every day goes a long way 🌱","Make a cup of tea and read a few words ☕","Slow and steady wins the race 🐢","Yesterday's effort is still with you today ✨","Learning is a gentle, steady build-up 📚","Save a little time for yourself today 🕯️","Forgetting is normal — you'll remember next time 💛"],
     nav_story:"Stories", st_title:"AI story zone", st_need_ai:"The story zone needs AI to write articles. Open this page inside the Claude website or app and allow AI when asked.", st_need_ai_gh:"The story zone needs AI to write articles, and this GitHub version has no AI. Use the Claude version of English Review instead.",
     st_your_level:"Your reading level", st_relevel:"Re-check level", st_topic:"Topic", st_use_mine:"Weave in words I'm currently learning",
     st_new:"Write a new article", st_new_help:n=>`About ${n} words over 3 pages — the AI takes roughly 30–90 seconds`, st_past:"My articles", st_score:(a,b)=>`quiz ${a}/${b}`, st_page_of:(a,b)=>`page ${a}/${b}`, st_done:"Done", st_reading:"Reading",
@@ -473,6 +536,8 @@ const I18N = {
     guide_title:"Get started in 3 steps", guide:["Add what you learned today (words, phrases, patterns…)","Open Today each day and finish the quiz","Rate how well you knew each one — reviews schedule themselves"],
   }
 };
+try { const th = localStorage.getItem("en-review-theme"); if (th && th !== "latte") document.body.classList.add("th-" + th); } catch(e){}
+function applyTheme(th){ document.body.classList.remove("th-forest","th-sunset"); if (th && th !== "latte") document.body.classList.add("th-" + th); try { localStorage.setItem("en-review-theme", th || "latte"); } catch(e){} }
 let LANG = "zh";
 try { LANG = localStorage.getItem("en-review-lang") || "zh"; } catch(e){}
 const t = (k, ...a) => { const v = (I18N[LANG][k] ?? I18N.zh[k]); return typeof v === "function" ? v(...a) : v; };
@@ -530,7 +595,7 @@ function lsLoad(){
   try{
     const raw = JSON.parse(localStorage.getItem(LS_KEY) || "null"); if (!raw) return;
     (raw.cards||[]).forEach(c => S.cards.set(c.id, c));
-    if (raw.settings) Object.assign(S.settings, raw.settings);
+    if (raw.settings) { Object.assign(S.settings, raw.settings); if (raw.settings.theme) applyTheme(raw.settings.theme); }
     if (raw.stats) S.stats = raw.stats;
     (raw.stories||[]).forEach(x => S.stories.set(x.id, x));
   }catch(e){}
@@ -628,7 +693,7 @@ async function init(){
       snap.docs.forEach(d => {
         const v = d.data(); if (!v) return;
         if (v.kind === "card") { const c = {...v}; delete c.kind; next.set(d.id, c); }
-        else if (v.kind === "settings") { const s = {...v}; delete s.kind; Object.assign(S.settings, s); }
+        else if (v.kind === "settings") { const s = {...v}; delete s.kind; Object.assign(S.settings, s); if (s.theme) applyTheme(s.theme); }
         else if (v.kind === "stats") { S.stats = { days: {...(v.days||{})} }; }
         else if (v.kind === "story") { const x = {...v}; delete x.kind; nextSt.set(d.id, x); }
       });
@@ -731,10 +796,15 @@ function loadSamples(){
 }
 
 /* ---------- today ---------- */
+function greetHTML(){
+  const h = new Date().getHours(), k = h < 5 ? "night" : h < 11 ? "morning" : h < 17 ? "afternoon" : h < 22 ? "evening" : "night";
+  const quotes = t("quotes"), q = quotes[Math.floor(Date.now() / 864e5) % quotes.length];
+  return `<div class="greet"><div class="gr-hi">${t("hi_" + k)}</div><div class="gr-sub">${q}</div></div>`;
+}
 function renderToday(v){
   const due = dueCards(), all = [...S.cards.values()];
   if (!all.length){
-    v.innerHTML = `<div class="card empty">
+    v.innerHTML = greetHTML() + `<div class="card empty">
       <div style="font-size:40px">📒</div>
       <h2>${t("empty_title")}</h2><p class="sub">${t("empty_body")}</p>
       <a class="btn btn-primary" href="#add" style="display:inline-block;text-decoration:none;margin-top:8px">${t("empty_btn")}</a>
@@ -750,7 +820,7 @@ function renderToday(v){
   for (let i=1;i<=7;i++){ const s = startOfDay(Date.now()+i*DAY) - 4*3600e3, e = s + DAY; upcoming.push({ d:new Date(s), n: all.filter(c => c.due >= s && c.due < e).length }); }
   const maxU = Math.max(1, ...upcoming.map(u => u.n));
   const wk = t("weekdays"), weak = all.filter(c => nWrong(c) >= 2).length;
-  v.innerHTML = `
+  v.innerHTML = greetHTML() + `
   <div class="card hero">
     <div><div class="sub">${t("due_label")}</div><div class="big">${due.length}</div>
       <div class="sub">${due.length ? t("due_some") : today.n ? t("due_done") : t("due_none")}</div></div>
@@ -765,7 +835,7 @@ function renderToday(v){
   </div></div>
   <div class="card"><h2>${t("familiarity")}</h2>
     <div class="hrow" style="gap:6px">${lv.map((n,i)=>`<span class="lvl l${i}">${lvName(i)} ${n}</span>`).join("")}</div>
-    <div style="display:flex;height:10px;border-radius:99px;overflow:hidden;margin-top:10px;background:var(--line)">${lv.map((n,i)=>`<i style="width:${n/all.length*100}%;background:var(--bs-${["info","danger","warning","success"][i]})"></i>`).join("")}</div>
+    <div style="display:flex;height:10px;border-radius:99px;overflow:hidden;margin-top:10px;background:var(--line)">${lv.map((n,i)=>`<i style="width:${n/all.length*100}%;background:var(--lv${i})"></i>`).join("")}</div>
     ${weak ? `<p class="sub" style="margin:10px 0 0">${t("weak_hint", weak)}</p>`:""}
   </div>
   <div class="card"><h2>${t("next7")}</h2>
@@ -1707,6 +1777,7 @@ function renderSettings(v){
   const calUrl = "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent(t("cal_title")) + "&details=" + encodeURIComponent(t("cal_body")) + "&recur=" + encodeURIComponent("RRULE:FREQ=DAILY");
   const samples = [...S.cards.values()].filter(c => c.sample);
   v.innerHTML = `
+  <div class="card"><h2>${t("s_theme")}</h2><div class="thsw" id="themeSw">${[["latte","#fffaf2","#b8693f","#d9a441"],["forest","#fffdf6","#5f7f57","#d6a548"],["sunset","#fffaf6","#d0705a","#e0a94e"]].map(([k,a,b,c]) => `<button type="button" class="${(S.settings.theme||"latte")===k?"on":""}" data-th="${k}"><i><b style="background:${a}"></b><b style="background:${b}"></b><b style="background:${c}"></b></i>${t("th_"+k)}</button>`).join("")}</div></div>
   <div class="card"><h2>${t("s_lang")}</h2><div class="seg" id="lang"><button class="${LANG==="zh"?"on":""}" data-l="zh">中文</button><button class="${LANG==="en"?"on":""}" data-l="en">English</button></div></div>
   <div class="card"><h2>${t("s_tr")}</h2><p class="sub">${t("s_tr_help")}</p>
     <select id="tlang">${TLANGS.map(([k,n])=>`<option value="${k}" ${S.settings.tlang===k?"selected":""}>${n}</option>`).join("")}</select>
@@ -1745,6 +1816,7 @@ function renderSettings(v){
     <p class="sub" style="margin:6px 0 0">${t("diag_help")}</p></div>
   ${S.cards.size ? `<div class="card"><h2>${t("s_danger")}</h2><p class="sub">${t("s_danger_help")}</p><button class="btn btn-outline-danger btn-sm" id="delAll">🗑 ${t("del_all", S.cards.size)}</button></div>` : ""}`;
   document.querySelectorAll("#lang button").forEach(b => b.onclick = () => setLang(b.dataset.l));
+  document.querySelectorAll("#themeSw button").forEach(b => b.onclick = () => { S.settings.theme = b.dataset.th; applyTheme(b.dataset.th); saveSettings(); renderSettings(v); });
   $("#tlang").onchange = e => { S.settings.tlang = e.target.value; saveSettings(); toast(t("tr_saved", tl()[1])); };
   $("#autoTr").onchange = e => { S.settings.autoTr = e.target.checked; saveSettings(); };
   document.querySelectorAll("#mode button").forEach(b => b.onclick = () => { st.mode = b.dataset.m; saveSettings(); renderSettings(v); });
