@@ -173,6 +173,27 @@ body.offline #trBtn{opacity:.5}
 .drow.keep .dtag{background:var(--bs-success);color:#fff}
 .dtag.warn{background:var(--bs-warning-bg-subtle);color:var(--bs-warning-text-emphasis)}
 .prow.skipped{opacity:.5}
+.story-text{font-size:1.12rem;line-height:1.85}
+.story-text p{margin:0 0 1em}
+.story-text p:last-child{margin-bottom:0}
+.vw{background:var(--accent-soft);color:var(--accent);border-radius:.3rem;padding:0 2px;cursor:pointer;font-weight:600}
+.gq{text-decoration:underline;text-decoration-color:var(--bs-warning);text-decoration-thickness:2px;text-underline-offset:4px;cursor:pointer}
+.gq sup{font-size:.6rem;font-weight:700;color:var(--bs-warning-text-emphasis);background:var(--bs-warning-bg-subtle);border-radius:3px;padding:0 3px;margin-left:2px;font-family:var(--bs-body-font-family)}
+.pdots{display:flex;justify-content:center;gap:8px;margin:-4px 0 12px}
+.pdots i{width:9px;height:9px;border-radius:50%;background:var(--line);cursor:pointer}
+.pdots i.on{background:var(--accent);width:22px;border-radius:5px}
+.gpat{display:inline-block;font-size:.85rem;background:var(--bg);border-radius:.4rem;padding:1px 8px;color:var(--ink)}
+.gitem{padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.gitem:last-child{border-bottom:0}
+.sq{padding:12px 0;border-bottom:1px solid var(--line)}
+.sq:last-child{border-bottom:0}
+.sq-q{font-weight:600;line-height:1.6}
+.sq-n{display:inline-flex;width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;font-size:.75rem;align-items:center;justify-content:center;margin-right:4px}
+.tfng{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
+.tfng .opt{text-align:center;padding:9px 4px;font-size:.85rem;font-weight:600}
+.sq .opts{margin-top:10px}
+.sq-why{margin-top:8px;font-size:.875rem;color:var(--muted);background:var(--bg);border-radius:.6rem;padding:8px 10px}
+.sheet.st{z-index:11}
 .hidden{display:none!important}
 @media (max-width:480px){.qmain{font-size:1.75rem}.big{font-size:2.5rem}.stat b{font-size:1.2rem}.stat span{font-size:.68rem}}
 </style>
@@ -190,6 +211,7 @@ body.offline #trBtn{opacity:.5}
   <a href="#today" data-v="today"><b>☀︎</b><span>今天</span></a>
   <a href="#add" data-v="add"><b>＋</b><span>新增</span></a>
   <a href="#library" data-v="library"><b>▤</b><span>筆記庫</span></a>
+  <a href="#story" data-v="story"><b>✦</b><span>故事</span></a>
   <a href="#settings" data-v="settings"><b>⚙︎</b><span>設定</span></a>
 </nav>
 <div class="snack" id="toast"></div>
@@ -308,6 +330,19 @@ const I18N = {
     dup_found:n=>`發現 ${n} 組重複的筆記`, dup_bulk:n=>`${n} 則已經在筆記庫或重複貼上，預設不加入`,
     dup_in_lib:"已在筆記庫", dup_in_paste:"與上面重複", dup_add_anyway:"仍要加入", dup_adding:"✓ 會加入",
     dup_all_skipped:"全部都是重複的，沒有新筆記可加入", dup_skipped_n:n=>`，略過 ${n} 則重複`,
+    nav_story:"故事", st_title:"AI 故事區", st_need_ai:"故事區需要 AI 寫文章。請在 Claude 網站或 App 裡打開這個網頁，並允許使用 AI。", st_need_ai_gh:"故事區需要 AI 寫文章，這個 GitHub 版沒有 AI。請改用 Claude 版的英文複習本。",
+    st_your_level:"你的閱讀程度", st_relevel:"重新判斷", st_topic:"主題", st_use_mine:"在文章裡加入我正在學的單字",
+    st_new:"產生新文章", st_new_help:n=>`約 ${n} 字、3 頁，AI 大約需要 30–90 秒`, st_past:"我的文章", st_score:(a,b)=>`測驗 ${a}/${b}`, st_page_of:(a,b)=>`第 ${a}/${b} 頁`, st_done:"已完成", st_reading:"閱讀中",
+    tp_random:"隨機", tp_environment:"環境", tp_technology:"科技", tp_education:"教育", tp_health:"健康", tp_work:"工作", tp_society:"社會", tp_culture:"文化", tp_science:"科學", tp_travel:"旅行", tp_city:"城市生活", tp_food:"飲食",
+    pl_title:"先判斷你的閱讀程度", pl_help:"這會決定文章的難度，之後也會依你每篇的表現自動調整。", pl_know:"我知道自己的雅思程度：", pl_or:"不確定的話：", pl_quiz:"讀幾段短文來判斷（約 1–2 分鐘）",
+    pl_q:n=>`第 ${n} 段（越來越難）`, pl_read:"讀讀看這段，你覺得：", pl_easy:"輕鬆看懂", pl_easy_h:"幾乎每個字都懂，讀起來很順", pl_mostly:"大概看懂", pl_mostly_h:"意思懂，但有幾個字不確定", pl_hard:"很吃力", pl_hard_h:"很多字不懂，要猜才知道在說什麼",
+    pl_result:"建議的閱讀程度", pl_result_help:"文章會寫得比這個程度稍微難一點點，最適合進步。", pl_redo:"重新判斷", pl_ok:"就用這個程度", pl_set:c=>`閱讀程度設為 ${c}`,
+    st_fail:"文章產生失敗，請再試一次", st_writing:p=>`AI 正在寫文章… ${p}%`, st_thinking:s=>`AI 正在構思文章…（${s} 秒）`,
+    st_practice:"練習", st_tap_help:"點標色的字看單字、點有 G 的句子看文法、點其他字也能查意思", st_prev:"上一頁", st_next:"下一頁", st_to_practice:"讀完了，去練習", st_back_list:"回到文章列表",
+    st_in_text:"文章中的句子：", st_more_ex:"其他例句：", st_add_note:"加入筆記", st_already:"這個字已經在筆記庫了", st_added:w=>`已把「${w}」加入筆記`,
+    st_grammar:"文法重點", st_summary:"文章摘要", st_vocab:n=>`重點單字（${n}）`, st_add_all:"全部加入筆記", st_in_lib:"已在筆記", st_grammar_n:n=>`文法重點（${n}）`,
+    st_quiz:"閱讀測驗（雅思題型）", st_quiz_help:"T/F/NG：TRUE＝文章這樣說；FALSE＝文章說相反；NOT GIVEN＝文章沒提到。",
+    st_rate:"這篇的難度你覺得？", st_rate_help:(s,n)=>`測驗答對 ${s}/${n}。你的感受加上成績，會決定下一篇的難度。`, st_r_easy:"太簡單", st_r_ok:"剛剛好", st_r_hard:"太難", st_next_level:c=>`下一篇會用 ${c} 程度`,
     select:"選取", sel_all:n=>`全選 (${n})`, sel_none:"取消全選", sel_n:n=>`已選 ${n} 則`, del_sel:n=>`刪除 ${n} 則`,
     deleted_n:n=>`已刪除 ${n} 則`, undo:"復原", restored:n=>`已復原 ${n} 則`,
     cd_title:n=>`確定刪除 ${n} 則筆記？`, cd_body:"刪除後幾秒內還能按「復原」，之後就找不回來了。不確定的話，先複製一份備份。", cd_yes:n=>`刪除 ${n} 則`,
@@ -417,6 +452,19 @@ const I18N = {
     dup_found:n=>`Found ${n} sets of duplicate notes`, dup_bulk:n=>`${n} already in your library or pasted twice — skipped by default`,
     dup_in_lib:"Already in library", dup_in_paste:"Duplicate of one above", dup_add_anyway:"Add anyway", dup_adding:"✓ Will add",
     dup_all_skipped:"They're all duplicates — nothing new to add", dup_skipped_n:n=>`, skipped ${n} duplicates`,
+    nav_story:"Stories", st_title:"AI story zone", st_need_ai:"The story zone needs AI to write articles. Open this page inside the Claude website or app and allow AI when asked.", st_need_ai_gh:"The story zone needs AI to write articles, and this GitHub version has no AI. Use the Claude version of English Review instead.",
+    st_your_level:"Your reading level", st_relevel:"Re-check level", st_topic:"Topic", st_use_mine:"Weave in words I'm currently learning",
+    st_new:"Write a new article", st_new_help:n=>`About ${n} words over 3 pages — the AI takes roughly 30–90 seconds`, st_past:"My articles", st_score:(a,b)=>`quiz ${a}/${b}`, st_page_of:(a,b)=>`page ${a}/${b}`, st_done:"Done", st_reading:"Reading",
+    tp_random:"Surprise me", tp_environment:"Environment", tp_technology:"Technology", tp_education:"Education", tp_health:"Health", tp_work:"Work", tp_society:"Society", tp_culture:"Culture", tp_science:"Science", tp_travel:"Travel", tp_city:"City life", tp_food:"Food",
+    pl_title:"First, let's find your reading level", pl_help:"This sets how hard the articles are, and it keeps adjusting based on how you do.", pl_know:"I know my IELTS level:", pl_or:"Not sure?", pl_quiz:"Read a few short passages (about 1–2 minutes)",
+    pl_q:n=>`Passage ${n} (getting harder)`, pl_read:"Read this passage. How was it?", pl_easy:"Easy", pl_easy_h:"I knew almost every word and it read smoothly", pl_mostly:"Mostly OK", pl_mostly_h:"I got the meaning but wasn't sure of a few words", pl_hard:"Hard work", pl_hard_h:"Lots of words I didn't know — I had to guess",
+    pl_result:"Suggested reading level", pl_result_help:"Articles will be pitched just a little above this — the sweet spot for progress.", pl_redo:"Check again", pl_ok:"Use this level", pl_set:c=>`Reading level set to ${c}`,
+    st_fail:"Couldn't write the article — please try again", st_writing:p=>`The AI is writing… ${p}%`, st_thinking:s=>`The AI is planning the article… (${s}s)`,
+    st_practice:"Practice", st_tap_help:"Tap a coloured word for vocabulary, a sentence marked G for grammar, or any other word to look it up", st_prev:"Previous", st_next:"Next", st_to_practice:"Done — go to practice", st_back_list:"Back to articles",
+    st_in_text:"In the article:", st_more_ex:"Another example:", st_add_note:"Add to notes", st_already:"That word is already in your notes", st_added:w=>`Added “${w}” to your notes`,
+    st_grammar:"Grammar point", st_summary:"Summary", st_vocab:n=>`Key vocabulary (${n})`, st_add_all:"Add all to notes", st_in_lib:"In notes", st_grammar_n:n=>`Grammar points (${n})`,
+    st_quiz:"Reading check (IELTS style)", st_quiz_help:"T/F/NG: TRUE = the article says so; FALSE = it says the opposite; NOT GIVEN = it doesn't say.",
+    st_rate:"How difficult was this one?", st_rate_help:(s,n)=>`You got ${s}/${n}. Your rating plus your score sets the level of the next article.`, st_r_easy:"Too easy", st_r_ok:"Just right", st_r_hard:"Too hard", st_next_level:c=>`The next article will be ${c}`,
     select:"Select", sel_all:n=>`Select all (${n})`, sel_none:"Clear selection", sel_n:n=>`${n} selected`, del_sel:n=>`Delete ${n}`,
     deleted_n:n=>`Deleted ${n}`, undo:"Undo", restored:n=>`Restored ${n}`,
     cd_title:n=>`Delete ${n} notes?`, cd_body:"You can still tap Undo for a few seconds — after that they're gone for good. If unsure, copy a backup first.", cd_yes:n=>`Delete ${n}`,
@@ -457,6 +505,7 @@ const S = {
   libFilter: { q: "", tag: "*", lvl: -1 },
   addTag: "單字", addMode: "one",
   bulk: { text: "", rows: null }, sample: null,
+  stories: new Map(), readId: null, storyTopic: "random", genStory: null,
 };
 
 /* ---------- storage layer ---------- */
@@ -476,13 +525,14 @@ function queueWrite(id, fn){
   return next;
 }
 const LS_KEY = "en-review-v1";
-function lsSave(){ try{ localStorage.setItem(LS_KEY, JSON.stringify({ cards:[...S.cards.values()], settings:S.settings, stats:S.stats })); }catch(e){} }
+function lsSave(){ try{ localStorage.setItem(LS_KEY, JSON.stringify({ cards:[...S.cards.values()], settings:S.settings, stats:S.stats, stories:[...S.stories.values()] })); }catch(e){} }
 function lsLoad(){
   try{
     const raw = JSON.parse(localStorage.getItem(LS_KEY) || "null"); if (!raw) return;
     (raw.cards||[]).forEach(c => S.cards.set(c.id, c));
     if (raw.settings) Object.assign(S.settings, raw.settings);
     if (raw.stats) S.stats = raw.stats;
+    (raw.stories||[]).forEach(x => S.stories.set(x.id, x));
   }catch(e){}
 }
 function saveCard(c){
@@ -558,7 +608,7 @@ async function init(){
   DIAG.runtime = !!(window.claude && window.claude.use);
   if (DIAG.runtime) window.claude.use("tts").then(x => { if (x) { S.tts = x; if (S.view === "settings") render(); } }, () => {});
   if (DIAG.runtime) window.claude.use("sample").then(f => { DIAG.sample = !!f; }, () => { DIAG.sample = false; });
-  Promise.resolve(window.claude && window.claude.use ? window.claude.use("sample") : null).then(fn => { if (fn) { S.sample = fn; if (S.view === "add" && !document.activeElement?.closest?.("form")) renderAdd($("#view")); } }).catch(()=>{});
+  Promise.resolve(window.claude && window.claude.use ? window.claude.use("sample") : null).then(fn => { if (fn) { S.sample = fn; if (S.view === "add" && !document.activeElement?.closest?.("form")) renderAdd($("#view")); if (S.view === "story" && !S.genStory) render(); } }).catch(()=>{});
   let timedOut = false;
   const timer = setTimeout(() => { timedOut = true; fallbackLocal("fb_timeout"); }, 10000);
   try{
@@ -574,17 +624,18 @@ async function init(){
     let first = true;
     col.onSnapshot(snap => {
       if (!snap.metadata.fromCache) { clearTimeout(timer); setSync("synced"); } else setSync("syncing");
-      const next = new Map();
+      const next = new Map(), nextSt = new Map();
       snap.docs.forEach(d => {
         const v = d.data(); if (!v) return;
         if (v.kind === "card") { const c = {...v}; delete c.kind; next.set(d.id, c); }
         else if (v.kind === "settings") { const s = {...v}; delete s.kind; Object.assign(S.settings, s); }
         else if (v.kind === "stats") { S.stats = { days: {...(v.days||{})} }; }
+        else if (v.kind === "story") { const x = {...v}; delete x.kind; nextSt.set(d.id, x); }
       });
-      S.cards = next;
+      S.cards = next; S.stories = nextSt;
       if (first && S.settings.lang && S.settings.lang !== LANG) { first = false; setLang(S.settings.lang); return; }
       first = false;
-      if (!S.review && !document.querySelector(".sheet")) render();
+      if (!S.review && !document.querySelector(".sheet") && S.view !== "read" && !S.genStory && !(S.view === "story" && S.place)) render();
     }, err => { clearTimeout(timer); fallbackLocal("fb_broken"); });
   }catch(e){ clearTimeout(timer); fallbackLocal("fb_nologin"); }
 }
@@ -644,18 +695,20 @@ function streak(){
 /* ---------- router ---------- */
 function route(){
   const h = (location.hash || "#today").slice(1);
-  S.view = ["today","add","library","settings","review"].includes(h) ? h : "today";
+  S.view = ["today","add","library","settings","review","story","read"].includes(h) ? h : "today";
   if (S.view === "review" && !S.review) S.view = "today";
+  if (S.view === "read" && !S.readId) S.view = "story";
+  if (S.view !== "read") { try{ stopSpeech(); }catch(e){} }
   if (S.view !== "review") S.review = null;
   render();
 }
 window.addEventListener("hashchange", route);
 function render(){
-  document.querySelectorAll("#tabs a").forEach(a => a.classList.toggle("on", a.dataset.v === S.view));
-  $("#tabs").classList.toggle("hidden", S.view === "review");
+  document.querySelectorAll("#tabs a").forEach(a => a.classList.toggle("on", a.dataset.v === S.view || (a.dataset.v === "story" && S.view === "read")));
+  $("#tabs").classList.toggle("hidden", S.view === "review" || S.view === "read");
   const v = $("#view");
   if (S.store === null && S.view !== "add" && S.view !== "settings") { v.innerHTML = `<div class="card empty">${t("opening")}</div>`; return; }
-  ({ today: renderToday, add: renderAdd, library: renderLibrary, settings: renderSettings, review: renderReview })[S.view](v);
+  ({ today: renderToday, add: renderAdd, library: renderLibrary, settings: renderSettings, review: renderReview, story: renderStory, read: renderRead })[S.view](v);
 }
 
 /* ---------- samples ---------- */
@@ -1730,6 +1783,354 @@ function renderSettings(v){
       cards.forEach(c => { if (!S.cards.has(c.id)) saveCard(c); }); toast(t("imported", cards.length)); renderSettings(v); dupNudge();
     }catch(e){ toast(t("bad_fmt")); }
   };
+}
+
+/* ---------- AI story zone ---------- */
+const LEVELS_C = [null,
+  { cefr: "A2",  band: "3.5–4.0", words: 450 },
+  { cefr: "B1",  band: "4.5–5.0", words: 550 },
+  { cefr: "B1+", band: "5.5",     words: 650 },
+  { cefr: "B2",  band: "6.0",     words: 750 },
+  { cefr: "B2+", band: "6.5",     words: 850 },
+  { cefr: "C1",  band: "7.0–7.5", words: 950 },
+  { cefr: "C2",  band: "8.0+",    words: 1000 }];
+const STORY_TOPICS = ["random","environment","technology","education","health","work","society","culture","science","travel","city","food"];
+// placement: short passages that get harder; stop at the first one that feels hard
+const PLACE = [null,
+  "Every Saturday, Mia takes the bus to her grandmother's house. The trip is about forty minutes. On the way, she looks out of the window at the small shops and parks. Her grandmother always makes soup and bread for lunch. After they eat, they walk to the river together and talk about the week.",
+  "Many people now work from home for at least part of the week. Some say it saves time and money, because they no longer need to travel to an office every day. Others find it difficult to concentrate, especially if they live with children or noisy neighbours. Most experts agree that a clear daily routine makes a big difference.",
+  "Although recycling has become common in many cities, a surprising amount of waste still ends up in landfill. One reason is that people are often unsure which items can be recycled, so they throw everything into the same bin. Some councils have responded by introducing clearer labels and rewarding households that sort their rubbish correctly.",
+  "The rapid growth of online learning has transformed the way universities deliver their courses. While flexible schedules have opened doors for students who would otherwise be unable to attend, critics argue that the lack of face-to-face contact can undermine motivation. Consequently, many institutions are now experimenting with a blended approach that combines digital materials with regular seminars.",
+  "Urban planners increasingly recognise that green spaces are not merely decorative but essential to public health. Studies have linked access to parks with lower rates of anxiety and heart disease, yet such benefits are unevenly distributed. Wealthier neighbourhoods tend to enjoy more trees and open land, a disparity that has prompted calls for planning policies explicitly designed to promote equity.",
+  "Had governments heeded early warnings about antibiotic resistance, the crisis now confronting healthcare systems might have been far less severe. The overprescription of these drugs, compounded by their routine use in livestock farming, has accelerated the emergence of resistant strains. Addressing the problem will require not only scientific innovation but also a fundamental shift in the incentives that shape pharmaceutical research.",
+  "The notion that technological progress is inherently emancipatory has proved remarkably resilient, notwithstanding a growing body of evidence to the contrary. Platforms ostensibly designed to democratise information have, in many instances, engendered echo chambers that entrench existing prejudices. To attribute such outcomes solely to malicious intent would be reductive; they are, rather, the emergent consequence of architectures optimised for engagement above all else.",
+];
+const lvInfo = n => LEVELS_C[Math.max(1, Math.min(7, n || 4))];
+const canStory = () => !!S.sample;
+function saveStory(st){
+  S.stories.set(st.id, st);
+  if (S.store === "db") return queueWrite(st.id, () => col.doc(st.id).set(Object.assign({ kind: "story" }, st)));
+  lsSave(); return Promise.resolve();
+}
+function removeStory(id){
+  S.stories.delete(id);
+  if (S.store === "db") return queueWrite(id, () => col.doc(id).delete());
+  lsSave(); return Promise.resolve();
+}
+const storyList = () => [...S.stories.values()].sort((a,b) => (b.created||0) - (a.created||0));
+
+/* --- home --- */
+function renderStory(v){
+  if (!canStory()) {
+    v.innerHTML = `<div class="card empty"><div style="font-size:40px">📖</div><h2>${t("st_title")}</h2><p class="sub">${STANDALONE ? t("st_need_ai_gh") : t("st_need_ai")}</p></div>` + storyListHTML();
+    bindStoryList(v); return;
+  }
+  if (!S.settings.storyLevel) { renderPlacement(v); return; }
+  const L = lvInfo(S.settings.storyLevel), topic = S.storyTopic || "random";
+  v.innerHTML = `<div class="card">
+      <div class="hrow" style="justify-content:space-between;flex-wrap:nowrap">
+        <div><div class="sub">${t("st_your_level")}</div><div style="font-size:1.6rem;font-weight:700;color:var(--accent);line-height:1.2">${L.cefr} <span style="font-size:1rem;color:var(--muted);font-weight:600">· IELTS ${L.band}</span></div></div>
+        <button class="btn btn-outline-primary btn-sm" id="stRelevel">${t("st_relevel")}</button></div>
+      <label>${t("st_topic")}</label>
+      <div class="chips" id="stTopics">${STORY_TOPICS.map(k => `<button class="chip ${topic===k?"on":""}" data-k="${k}">${t("tp_"+k)}</button>`).join("")}</div>
+      <label style="display:flex;gap:8px;align-items:center;color:var(--ink);font-size:.95rem;margin-top:14px"><input type="checkbox" id="stMine" ${S.settings.storyMine!==false?"checked":""}> ${t("st_use_mine")}</label>
+      <div id="stGen" style="margin-top:16px"><button class="btn btn-primary btn-lg w-100" id="stGo">✨ ${t("st_new")}</button>
+      <p class="sub" style="margin:8px 0 0;text-align:center">${t("st_new_help", L.words)}</p></div>
+    </div>` + storyListHTML();
+  $("#stRelevel").onclick = () => { S.settings.storyLevel = 0; renderStory(v); };
+  v.querySelectorAll("#stTopics .chip").forEach(b => b.onclick = () => { S.storyTopic = b.dataset.k; v.querySelectorAll("#stTopics .chip").forEach(x => x.classList.toggle("on", x===b)); });
+  $("#stMine").onchange = e => { S.settings.storyMine = e.target.checked; saveSettings(); };
+  $("#stGo").onclick = () => generateStory();
+  if (S.genStory) paintGen();
+  bindStoryList(v);
+}
+function storyListHTML(){
+  const list = storyList(); if (!list.length) return "";
+  return `<div class="card"><h2>${t("st_past")}</h2><div class="list">${list.map(st => `<div class="item st-item" data-id="${esc(st.id)}"><div>
+      <div class="w en" style="font-size:1.05rem">${esc(st.title)}</div>
+      <div class="m">${esc(st.level)} · ${esc(t("tp_" + (st.topicKey || "random")))} · ${new Date(st.created).toLocaleDateString(LANG === "zh" ? "zh-TW" : "en-GB")}${st.done ? ` · ${t("st_score", st.score ?? 0, (st.questions||[]).length)}` : st.page ? ` · ${t("st_page_of", (st.page||0)+1, st.pages.length)}` : ""}</div></div>
+      <span class="lvl ${st.done ? "l3" : "l0"}">${st.done ? t("st_done") : t("st_reading")}</span></div>`).join("")}</div></div>`;
+}
+function bindStoryList(v){ v.querySelectorAll(".st-item").forEach(it => it.onclick = () => openStory(it.dataset.id)); }
+
+/* --- placement --- */
+function renderPlacement(v){
+  const P = S.place || (S.place = { step: "choose", i: 0, ans: [] });
+  if (P.step === "choose"){
+    v.innerHTML = `<div class="card"><h2>${t("pl_title")}</h2><p class="sub">${t("pl_help")}</p>
+      <label>${t("pl_know")}</label>
+      <div class="d-grid gap-2">${[[1,"≤ 4.0"],[2,"4.5–5.0"],[3,"5.5"],[4,"6.0"],[5,"6.5"],[6,"7.0–7.5"],[7,"8.0+"]].map(([n,b]) => `<button class="btn btn-outline-primary text-start" data-lv="${n}">IELTS ${b} <span class="sub">· ${LEVELS_C[n].cefr}</span></button>`).join("")}</div>
+      <label style="margin-top:18px">${t("pl_or")}</label>
+      <button class="btn btn-primary w-100" id="plQuiz">🧭 ${t("pl_quiz")}</button></div>`;
+    v.querySelectorAll("[data-lv]").forEach(b => b.onclick = () => setStoryLevel(+b.dataset.lv, v));
+    $("#plQuiz").onclick = () => { P.step = "quiz"; P.lv = 1; renderPlacement(v); };
+    return;
+  }
+  if (P.step === "quiz"){
+    const lv = P.lv;
+    v.innerHTML = `<div class="rv-top"><span class="sub">${t("pl_q", lv)}</span><div class="bar"><i style="width:${(lv-1)/7*100}%"></i></div></div>
+      <div class="card"><div class="hrow" style="justify-content:space-between"><div class="qkind" style="margin:0">${t("pl_read")}</div><button class="speak" id="plSay">🔊</button></div>
+      <div class="story-text en" style="margin-top:8px"><p>${esc(PLACE[lv])}</p></div></div>
+      <div class="d-grid gap-2">
+        <button class="btn btn-outline-success text-start" data-r="easy">😊 ${t("pl_easy")}<div class="sub">${t("pl_easy_h")}</div></button>
+        <button class="btn btn-outline-primary text-start" data-r="mostly">🙂 ${t("pl_mostly")}<div class="sub">${t("pl_mostly_h")}</div></button>
+        <button class="btn btn-outline-danger text-start" data-r="hard">😣 ${t("pl_hard")}<div class="sub">${t("pl_hard_h")}</div></button></div>`;
+    $("#plSay").onclick = () => speak(PLACE[lv]);
+    v.querySelectorAll("[data-r]").forEach(b => b.onclick = () => {
+      const r = b.dataset.r;
+      if (r === "easy" && lv < 7) { P.lv = lv + 1; renderPlacement(v); window.scrollTo(0, 0); return; }
+      P.result = r === "easy" ? 7 : r === "mostly" ? lv : Math.max(1, lv - 1);
+      P.step = "result"; renderPlacement(v);
+    });
+    return;
+  }
+  const L = lvInfo(P.result);
+  v.innerHTML = `<div class="card qcard"><div style="font-size:40px">🎯</div><div class="sub">${t("pl_result")}</div>
+    <div style="font-size:2.2rem;font-weight:700;color:var(--accent)">${L.cefr}</div><div class="sub">IELTS ${L.band}</div>
+    <p class="sub" style="margin-top:10px">${t("pl_result_help")}</p>
+    <div class="hrow" style="justify-content:center;margin-top:8px"><button class="btn btn-outline-primary" id="plRedo">${t("pl_redo")}</button><button class="btn btn-primary" id="plOk">${t("pl_ok")}</button></div></div>`;
+  $("#plRedo").onclick = () => { S.place = null; renderPlacement(v); };
+  $("#plOk").onclick = () => setStoryLevel(P.result, v);
+}
+function setStoryLevel(n, v){ S.settings.storyLevel = n; S.place = null; saveSettings(); toast(t("pl_set", lvInfo(n).cefr)); renderStory(v || $("#view")); }
+
+/* --- generation --- */
+function storyPrompt(level, topicKey, mine){
+  const L = lvInfo(level), lang = tl()[1];
+  const topic = topicKey === "random" ? "choose an engaging, fresh IELTS-style topic" : t("tp_" + topicKey) + " (" + I18N.en["tp_" + topicKey] + ")";
+  return `You are an IELTS reading coach writing an ORIGINAL practice article for one learner.
+Learner level: CEFR ${L.cefr} (about IELTS band ${L.band}). Pitch it at this level, slightly challenging (i+1): sentence length, grammar and vocabulary suited to ${L.cefr}.
+Topic: ${topic}. Style: an engaging narrative or feature story with real characters or a clear thread (not a dry essay), built around ideas and vocabulary that appear in IELTS Reading and Writing Task 2.
+Length: about ${L.words} words in total, split into exactly 3 pages of similar length; each page 2–4 paragraphs separated by a blank line ("\\n\\n").
+${mine.length ? `Naturally use these words the learner is studying (inflect as needed): ${mine.join(", ")}.` : ""}
+Include 10–14 IELTS-useful words or collocations at or a little above ${L.cefr} (academic or topic vocabulary), and 3–4 grammar structures that matter for IELTS and suit ${L.cefr} (for example conditionals, relative clauses, the passive, participle clauses, inversion, concession with "although/despite").
+Write all explanations, meanings and translations in ${lang}.
+Reply with only JSON in exactly this shape:
+{"title":"English title","topic":"short English topic","pages":["page 1 text","page 2 text","page 3 text"],
+ "vocab":[{"word":"dictionary form","form":"exact text as it appears in the article","pos":"adj.","meaning":"meaning in ${lang}","ielts":"one short line in ${lang}: why it is useful for IELTS / which topic or task","example":"another short English example"}],
+ "grammar":[{"name":"name of the structure in ${lang}","pattern":"short formula, e.g. If + had + p.p., would have + p.p.","explain":"1–2 sentences in ${lang}","quote":"one complete sentence copied EXACTLY from the article that uses it"}],
+ "questions":[{"type":"tfng","q":"a statement about the article","answer":"TRUE|FALSE|NOT GIVEN","why":"short explanation in ${lang}"},
+              {"type":"mc","q":"question","options":["...","...","...","..."],"answer":0,"why":"short explanation in ${lang}"}],
+ "summary":"2-sentence summary in ${lang}"}
+Rules: "form" and "quote" must appear in the pages exactly (same spelling and capitalisation). Give 4 tfng and 3 mc questions in IELTS style, answerable from the article, with a mix of TRUE, FALSE and NOT GIVEN.`;
+}
+function validStory(raw, level, topicKey){
+  if (!raw || !Array.isArray(raw.pages)) return null;
+  const pages = raw.pages.map(p => String(p || "").trim()).filter(Boolean);
+  if (pages.length < 2) return null;
+  const all = pages.join("\n\n");
+  const vocab = (raw.vocab || []).map(x => ({ word: String(x.word||"").trim(), form: String(x.form||x.word||"").trim(), pos: String(x.pos||""), meaning: String(x.meaning||""), ielts: String(x.ielts||""), example: String(x.example||"") }))
+    .filter(x => x.word && x.form && all.toLowerCase().includes(x.form.toLowerCase()));
+  const grammar = (raw.grammar || []).map(x => ({ name: String(x.name||""), pattern: String(x.pattern||""), explain: String(x.explain||""), quote: String(x.quote||"").trim() }))
+    .filter(x => x.name && x.quote && all.includes(x.quote));
+  const questions = (raw.questions || []).map(x => x.type === "mc"
+      ? { type: "mc", q: String(x.q||""), options: (x.options||[]).map(String).slice(0,4), answer: +x.answer || 0, why: String(x.why||"") }
+      : { type: "tfng", q: String(x.q||""), answer: String(x.answer||"").toUpperCase().replace(/_/g," "), why: String(x.why||"") })
+    .filter(x => x.q && (x.type === "mc" ? x.options.length >= 2 && x.answer < x.options.length : ["TRUE","FALSE","NOT GIVEN"].includes(x.answer)));
+  return { id: "st" + Date.now().toString(36) + Math.random().toString(36).slice(2,5), title: String(raw.title || "Untitled").trim(), topic: String(raw.topic||""), topicKey,
+    level: lvInfo(level).cefr, levelN: level, pages, vocab, grammar, questions, summary: String(raw.summary||""), lang: tl()[0], created: Date.now(), page: 0, answers: {}, done: false };
+}
+async function generateStory(){
+  if (S.genStory) return;
+  const level = S.settings.storyLevel || 4, topicKey = S.storyTopic || "random";
+  const mine = S.settings.storyMine === false ? [] : shuffle([...S.cards.values()].filter(c => /^[A-Za-z][A-Za-z' -]*$/.test(c.front) && !/\b(sb|sth)\b/.test(c.front) && stk(c) < 4)).slice(0, 6).map(c => c.front);
+  const ctl = new AbortController(), expected = lvInfo(level).words * 6 + 3500;
+  S.genStory = { ctl, chars: 0, expected, started: Date.now() };
+  paintGen();
+  try{
+    const raw = await S.sample.json(storyPrompt(level, topicKey, mine), { modelTier: "default", signal: ctl.signal, cache: false,
+      onText: ({ text }) => { if (S.genStory) { S.genStory.chars = text.length; paintGen(); } } });
+    const st = validStory(raw, level, topicKey);
+    S.genStory = null;
+    if (!st) { toast(t("st_fail")); if (S.view === "story") render(); return; }
+    st.mine = mine;
+    saveStory(st);
+    const old = storyList(); if (old.length > 30) old.slice(30).forEach(x => removeStory(x.id));
+    openStory(st.id);
+  }catch(e){
+    S.genStory = null;
+    const code = e && e.code;
+    if (["not_granted","sampling_disabled","not_declared","capability_disabled","capability_removed"].includes(code)) { S.sample = null; toast(t("ai_off")); }
+    else if (code === "rate_limited") toast(t("ai_rate"));
+    else if (code !== "cancelled") toast(t("st_fail"));
+    if (S.view === "story") render();
+  }
+}
+function paintGen(){
+  const box = document.getElementById("stGen"), G = S.genStory; if (!box || !G) return;
+  const pct = G.chars ? Math.min(96, Math.round(G.chars / G.expected * 100)) : 0;
+  const secs = Math.round((Date.now() - G.started) / 1000);
+  box.innerHTML = `<div class="sub" style="text-align:center;margin-bottom:8px">${G.chars ? t("st_writing", pct) : t("st_thinking", secs)}</div>
+    <div class="bar" style="height:.5rem"><i style="width:${G.chars ? pct : Math.min(15, secs/4)}%"></i></div>
+    <div style="text-align:center;margin-top:10px"><button class="btn btn-outline-secondary btn-sm" id="stStop">${t("stop")}</button></div>`;
+  $("#stStop").onclick = () => G.ctl.abort();
+  if (!G.chars && !G.tick) { G.tick = setInterval(() => { if (S.genStory !== G || G.chars) { clearInterval(G.tick); return; } paintGen(); }, 1000); }
+}
+
+/* --- reader --- */
+function openStory(id){ S.readId = id; if (location.hash === "#read") render(); else location.hash = "read"; }
+function reEscText(x){ return x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
+function markPara(para, st){
+  // grammar sentences first, then vocabulary inside each piece
+  const segs = []; let rest = para;
+  const quotes = st.grammar.map((g, i) => ({ i, q: g.quote })).filter(x => para.includes(x.q));
+  while (rest){
+    let hit = null; for (const x of quotes){ const k = rest.indexOf(x.q); if (k >= 0 && (!hit || k < hit.k)) hit = { k, x }; }
+    if (!hit) { segs.push({ text: rest }); break; }
+    if (hit.k) segs.push({ text: rest.slice(0, hit.k) });
+    segs.push({ text: hit.x.q, g: hit.x.i }); rest = rest.slice(hit.k + hit.x.q.length);
+  }
+  const forms = st.vocab.map((v, i) => ({ i, f: v.form })).sort((a,b) => b.f.length - a.f.length);
+  const re = forms.length ? new RegExp("(?<![A-Za-z'])(" + forms.map(x => reEscText(x.f)).join("|") + ")(?![A-Za-z'])", "gi") : null;
+  const vocabHTML = txt => { if (!re) return esc(txt); let out = "", last = 0; txt.replace(re, (m, _g, off) => { const vi = forms.find(x => x.f.toLowerCase() === m.toLowerCase()).i; out += esc(txt.slice(last, off)) + `<span class="vw" data-v="${vi}">${esc(m)}</span>`; last = off + m.length; return m; }); return out + esc(txt.slice(last)); };
+  return segs.map(s => s.g != null ? `<span class="gq" data-g="${s.g}">${vocabHTML(s.text)}<sup>G</sup></span>` : vocabHTML(s.text)).join("");
+}
+function renderRead(v){
+  const st = S.stories.get(S.readId);
+  if (!st) { location.hash = "story"; return; }
+  const n = st.pages.length, p = Math.min(st.page || 0, n);   // p === n → practice page
+  const dots = Array.from({ length: n + 1 }, (_, i) => `<i class="${i === p ? "on" : ""}" data-p="${i}" title="${i < n ? i+1 : t("st_practice")}"></i>`).join("");
+  let body;
+  if (p < n) {
+    body = `<div class="card story-page"><div class="story-text en">${st.pages[p].split(/\n\s*\n/).map(par => `<p>${markPara(par.trim(), st)}</p>`).join("")}</div></div>
+      <div class="sub" style="text-align:center;margin-bottom:10px">${t("st_tap_help")}</div>`;
+  } else body = practiceHTML(st);
+  v.innerHTML = `<div class="rv-top"><button class="btn btn-outline-primary btn-sm" id="rdBack">✕</button>
+      <div style="flex:1;min-width:0"><div class="en" style="font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(st.title)}</div><div class="sub" style="font-size:.75rem">${esc(st.level)} · ${p < n ? t("st_page_of", p+1, n) : t("st_practice")}</div></div>
+      ${p < n ? `<button class="btn btn-soft btn-sm" id="rdPlay">🔊</button>` : ""}</div>
+    <div class="pdots">${dots}</div>${body}
+    <div class="hrow" style="justify-content:space-between;margin:6px 0 20px">
+      <button class="btn btn-outline-primary" id="rdPrev" ${p === 0 ? "disabled" : ""}>← ${t("st_prev")}</button>
+      ${p < n ? `<button class="btn btn-primary" id="rdNext">${p === n-1 ? t("st_to_practice") : t("st_next")} →</button>` : `<button class="btn btn-primary" id="rdHome">${t("st_back_list")}</button>`}</div>`;
+  const go = np => { stopSpeech(); st.page = np; saveStory(st); renderRead(v); window.scrollTo(0, 0); };
+  $("#rdBack").onclick = () => { stopSpeech(); location.hash = "story"; };
+  $("#rdPrev").onclick = () => go(p - 1);
+  const nx = $("#rdNext"); if (nx) nx.onclick = () => go(p + 1);
+  const hm = $("#rdHome"); if (hm) hm.onclick = () => { location.hash = "story"; };
+  v.querySelectorAll(".pdots i").forEach(d => d.onclick = () => go(+d.dataset.p));
+  const pl = $("#rdPlay"); if (pl) pl.onclick = () => { if (pl.dataset.on) { stopSpeech(); delete pl.dataset.on; pl.textContent = "🔊"; return; }
+    pl.dataset.on = 1; pl.textContent = "⏹"; sayList(st.pages[p].split(/\n\s*\n/).map(x => ({ text: x.trim() }))).then(() => { delete pl.dataset.on; pl.textContent = "🔊"; }); };
+  // swipe between pages
+  let sx = null; v.ontouchstart = e => { sx = e.touches[0].clientX; }; v.ontouchend = e => { if (sx == null) return; const dx = e.changedTouches[0].clientX - sx; sx = null; if (Math.abs(dx) > 70 && !document.querySelector(".sheet")) { if (dx < 0 && p < n) go(p + 1); if (dx > 0 && p > 0) go(p - 1); } };
+  if (p < n) bindStoryText(v, st, p); else bindPractice(v, st);
+}
+function sentenceAround(text, word){
+  const parts = text.split(/(?<=[.!?])\s+/); return (parts.find(s => s.toLowerCase().includes(word.toLowerCase())) || "").trim();
+}
+function bindStoryText(v, st, p){
+  const box = v.querySelector(".story-text");
+  box.onclick = e => {
+    const vw = e.target.closest(".vw"); if (vw) { openVocab(st, +vw.dataset.v, p); return; }
+    const gq = e.target.closest(".gq");
+    // any other word: find the word under the finger
+    let word = "";
+    try{
+      const r = document.caretRangeFromPoint ? document.caretRangeFromPoint(e.clientX, e.clientY) : null;
+      const pos = !r && document.caretPositionFromPoint ? document.caretPositionFromPoint(e.clientX, e.clientY) : null;
+      const node = r ? r.startContainer : pos && pos.offsetNode, off = r ? r.startOffset : pos && pos.offset;
+      if (node && node.nodeType === 3){ const s = node.textContent; let a = off, b = off; while (a > 0 && /[A-Za-z'-]/.test(s[a-1])) a--; while (b < s.length && /[A-Za-z'-]/.test(s[b])) b++; word = s.slice(a, b).replace(/^'+|'+$/g, ""); }
+    }catch(err){}
+    if (word && word.length > 1 && !(gq && e.target.tagName === "SUP")) { openWord(st, word, p); return; }
+    if (gq) openGrammar(st, +gq.dataset.g);
+  };
+}
+function addNoteFrom(st, front, back, example, note, tag){
+  if ([...S.cards.values()].some(c => dupKey(c) === dupKey({ front }))) { toast(t("st_already")); return false; }
+  saveCard({ id: uid(), front, back, example, note, tag, created: Date.now(), due: Date.now(), interval: 0, right: 0, wrong: 0, streak: 0, from: st.id });
+  toast(t("st_added", front)); return true;
+}
+function storySheet(html){
+  document.querySelector(".sheet.st")?.remove();
+  const m = document.createElement("div"); m.className = "sheet st"; m.innerHTML = `<div class="card">${html}</div>`;
+  m.onclick = e => { if (e.target === m) m.remove(); };
+  document.body.appendChild(m); return m;
+}
+function openVocab(st, i, p){
+  const x = st.vocab[i]; if (!x) return;
+  const sent = sentenceAround(st.pages[p] || st.pages.join(" "), x.form);
+  const m = storySheet(`<div class="hrow" style="justify-content:space-between;flex-wrap:nowrap"><div><span class="en" style="font-size:1.6rem;font-weight:700">${esc(x.word)}</span> <span class="sub">${esc(x.pos)}</span></div><button class="speak" id="vSay">🔊</button></div>
+    <div style="font-size:1.15rem;font-weight:700;margin-top:4px">${esc(x.meaning)}</div>
+    ${x.ielts ? `<div class="ptip" style="margin-top:10px">🎯 IELTS：${esc(x.ielts)}</div>` : ""}
+    ${sent ? `<div class="sub" style="margin-top:10px">${t("st_in_text")}</div><div class="en" style="font-style:italic">${hl(sent, searchTokens(x.form))}</div>` : ""}
+    ${x.example ? `<div class="sub" style="margin-top:8px">${t("st_more_ex")}</div><div class="en" style="font-style:italic">${esc(x.example)}</div>` : ""}
+    <div class="hrow" style="justify-content:flex-end;margin-top:16px"><button class="btn btn-outline-primary" id="vClose">${t("cancel")}</button><button class="btn btn-primary" id="vAdd">＋ ${t("st_add_note")}</button></div>`);
+  m.querySelector("#vSay").onclick = () => speak(x.word);
+  m.querySelector("#vClose").onclick = () => m.remove();
+  m.querySelector("#vAdd").onclick = () => { if (addNoteFrom(st, x.word, (x.pos ? x.pos + " " : "") + x.meaning, sent || x.example, x.ielts ? "IELTS: " + x.ielts : "", /\s/.test(x.word) ? "片語" : "單字")) m.remove(); };
+  speak(x.word);
+}
+function openWord(st, word, p){
+  const sent = sentenceAround(st.pages[p], word);
+  const m = storySheet(`<div class="hrow" style="justify-content:space-between;flex-wrap:nowrap"><span class="en" style="font-size:1.6rem;font-weight:700">${esc(word)}</span><button class="speak" id="wSay">🔊</button></div>
+    <div id="wMean" class="sub" style="margin-top:6px">${t("tr_working")}</div>
+    ${sent ? `<div class="sub" style="margin-top:10px">${t("st_in_text")}</div><div class="en" style="font-style:italic">${hl(sent, searchTokens(word))}</div>` : ""}
+    <div class="hrow" style="justify-content:flex-end;margin-top:16px"><button class="btn btn-outline-primary" id="wClose">${t("cancel")}</button><button class="btn btn-primary" id="wAdd" disabled>＋ ${t("st_add_note")}</button></div>`);
+  let meaning = "";
+  m.querySelector("#wSay").onclick = () => speak(word);
+  m.querySelector("#wClose").onclick = () => m.remove();
+  m.querySelector("#wAdd").onclick = () => { if (addNoteFrom(st, word.toLowerCase() === word ? word : (/^[A-Z][a-z]+$/.test(word) ? word.toLowerCase() : word), meaning, sent, "", detectTag(word, meaning))) m.remove(); };
+  speak(word);
+  translateItem(word.toLowerCase()).then(r => { meaning = r; const el = m.querySelector("#wMean"); if (el) { el.className = ""; el.style.cssText = "font-size:1.15rem;font-weight:700;margin-top:6px"; el.textContent = r; m.querySelector("#wAdd").disabled = false; } })
+    .catch(() => { const el = m.querySelector("#wMean"); if (el) el.innerHTML = `<a href="${gtUrl(word)}" target="_blank" rel="noopener">🌐 ${t("gt")}</a>`; m.querySelector("#wAdd").disabled = false; });
+}
+function openGrammar(st, i){
+  const g = st.grammar[i]; if (!g) return;
+  const m = storySheet(`<div class="exp-h">${t("st_grammar")}</div><h2 style="margin:2px 0 6px">${esc(g.name)}</h2>
+    ${g.pattern ? `<div class="gpat en">${esc(g.pattern)}</div>` : ""}
+    <div style="margin-top:8px;line-height:1.7">${esc(g.explain)}</div>
+    <div class="sub" style="margin-top:10px">${t("st_in_text")}</div><div class="en" style="font-style:italic">${esc(g.quote)}</div>
+    <div class="hrow" style="justify-content:flex-end;margin-top:16px"><button class="btn btn-outline-primary" id="gSay">🔊</button><button class="btn btn-primary" id="gClose">OK</button></div>`);
+  m.querySelector("#gSay").onclick = () => speak(g.quote);
+  m.querySelector("#gClose").onclick = () => m.remove();
+}
+
+/* --- practice: vocab & grammar review + IELTS-style questions --- */
+function practiceHTML(st){
+  const A = st.answers || {}, qs = st.questions;
+  const answered = qs.filter((_, i) => A[i] != null).length;
+  const score = qs.filter((q, i) => A[i] != null && (q.type === "mc" ? +A[i] === q.answer : A[i] === q.answer)).length;
+  const inLib = w => [...S.cards.values()].some(c => dupKey(c) === dupKey({ front: w }));
+  return `${st.summary ? `<div class="card"><div class="exp-h">${t("st_summary")}</div><div>${esc(st.summary)}</div></div>` : ""}
+  <div class="card"><div class="hrow" style="justify-content:space-between"><h2 style="margin:0">${t("st_vocab", st.vocab.length)}</h2>
+    <button class="btn btn-soft btn-sm" id="pAddAll">＋ ${t("st_add_all")}</button></div>
+    <div class="list">${st.vocab.map((x, i) => `<div class="item pv" data-v="${i}"><div><div class="w en">${esc(x.word)} <span class="tagtxt">${esc(x.pos)}</span></div><div class="m">${esc(x.meaning)}</div></div>
+      <span class="lvl ${inLib(x.word) ? "l3" : "l0"}">${inLib(x.word) ? t("st_in_lib") : "＋"}</span></div>`).join("")}</div></div>
+  ${st.grammar.length ? `<div class="card"><h2>${t("st_grammar_n", st.grammar.length)}</h2>${st.grammar.map((g, i) => `<div class="gitem" data-g="${i}"><b>${esc(g.name)}</b>${g.pattern ? ` <span class="gpat en">${esc(g.pattern)}</span>` : ""}<div class="sub">${esc(g.explain)}</div></div>`).join("")}</div>` : ""}
+  <div class="card"><div class="hrow" style="justify-content:space-between"><h2 style="margin:0">${t("st_quiz")}</h2>${answered ? `<span class="badge text-bg-primary">${score} / ${qs.length}</span>` : ""}</div>
+    <p class="sub">${t("st_quiz_help")}</p>
+    ${qs.map((q, i) => { const a = A[i], done = a != null, ok = done && (q.type === "mc" ? +a === q.answer : a === q.answer);
+      const opts = q.type === "mc" ? q.options.map((o, k) => ({ v: String(k), txt: String.fromCharCode(65+k) + ". " + o })) : ["TRUE","FALSE","NOT GIVEN"].map(o => ({ v: o, txt: o }));
+      return `<div class="sq"><div class="sq-q"><span class="sq-n">${i+1}</span> ${q.type === "tfng" ? `<span class="tagtxt" style="margin:0 4px 0 0">T/F/NG</span>` : ""}<span class="en">${esc(q.q)}</span></div>
+        <div class="${q.type === "mc" ? "opts" : "tfng"}">${opts.map(o => { let cls = "opt"; if (done) { const right = q.type === "mc" ? +o.v === q.answer : o.v === q.answer; if (right) cls += " right"; else if (String(a) === o.v) cls += " wrong"; }
+          return `<button class="${cls}" data-q="${i}" data-a="${esc(o.v)}" ${done ? "disabled" : ""}>${esc(o.txt)}</button>`; }).join("")}</div>
+        ${done ? `<div class="sq-why"><b class="${ok ? "dok" : "dno"}" style="text-decoration:none">${ok ? "✓" : "✗"}</b> ${esc(q.why)}</div>` : ""}</div>`; }).join("")}
+  </div>
+  ${answered === qs.length && qs.length ? `<div class="card" id="pRate"><h2>${t("st_rate")}</h2><p class="sub">${t("st_rate_help", score, qs.length)}</p>
+    <div class="hrow">${[["easy",1],["ok",0],["hard",-1]].map(([k,d]) => `<button class="btn ${st.rated === k ? "btn-primary" : "btn-outline-primary"}" data-rate="${k}" data-d="${d}">${t("st_r_"+k)}</button>`).join("")}</div>
+    ${st.rated ? `<p class="sub" style="margin:10px 0 0">${t("st_next_level", lvInfo(S.settings.storyLevel).cefr)}</p>` : ""}</div>` : ""}`;
+}
+function bindPractice(v, st){
+  v.querySelectorAll(".pv").forEach(it => it.onclick = () => openVocab(st, +it.dataset.v, 0));
+  v.querySelectorAll(".gitem").forEach(it => it.onclick = () => openGrammar(st, +it.dataset.g));
+  $("#pAddAll").onclick = () => { let n = 0; const now = Date.now();
+    st.vocab.forEach((x, i) => { if ([...S.cards.values()].some(c => dupKey(c) === dupKey({ front: x.word }))) return;
+      const sent = sentenceAround(st.pages.join(" "), x.form);
+      saveCard({ id: uid() + i, front: x.word, back: (x.pos ? x.pos + " " : "") + x.meaning, example: sent || x.example, note: x.ielts ? "IELTS: " + x.ielts : "", tag: /\s/.test(x.word) ? "片語" : "單字", created: now + i, due: now, interval: 0, right: 0, wrong: 0, streak: 0, from: st.id }); n++; });
+    toast(n ? t("added_n", n) : t("st_already")); renderRead(v); };
+  v.querySelectorAll("[data-q]").forEach(b => b.onclick = () => {
+    st.answers = { ...(st.answers || {}), [b.dataset.q]: b.dataset.a };
+    const qs = st.questions, A = st.answers;
+    if (qs.every((_, i) => A[i] != null)) { st.done = true; st.score = qs.filter((q, i) => q.type === "mc" ? +A[i] === q.answer : A[i] === q.answer).length; }
+    saveStory(st); const y = window.scrollY; renderRead(v); window.scrollTo(0, y);
+  });
+  v.querySelectorAll("[data-rate]").forEach(b => b.onclick = () => {
+    if (!st.rated) {
+      let d = +b.dataset.d; const pct = (st.score || 0) / Math.max(1, st.questions.length);
+      if (d === 0 && pct >= .9) d = 1; if (d === 1 && pct < .5) d = 0; if (d === 0 && pct < .4) d = -1;
+      S.settings.storyLevel = Math.max(1, Math.min(7, (S.settings.storyLevel || st.levelN || 4) + d)); saveSettings();
+    }
+    st.rated = b.dataset.rate; saveStory(st); const y = window.scrollY; renderRead(v); window.scrollTo(0, y);
+  });
 }
 
 /* ---------- toast ---------- */
